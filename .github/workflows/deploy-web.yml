@@ -1,4 +1,5 @@
 name: Deploy Web to ECS
+
 on:
   push:
     branches: [main]
@@ -8,17 +9,20 @@ on:
       - 'Dockerfile.web'
       - '.github/workflows/deploy-web.yml'
   workflow_dispatch:
+
 env:
-  AWS_REGION: ap-south-1
+  AWS_REGION: ap-southeast-2
   ECR_REPOSITORY: the-swagger-web
   ECS_CLUSTER: the-swagger-cluster
   ECS_SERVICE: the-swagger-web-service
   CONTAINER_NAME: the-swagger-web
+
 jobs:
   deploy:
     name: Build & Deploy Swagger Web
     runs-on: ubuntu-latest
     environment: production
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
